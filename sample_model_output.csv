@@ -1,0 +1,9 @@
+id,question,model_answer,retrieved_context,confidence
+1,What is the capital of France?,Paris,"Paris is the capital of France.",0.95
+2,Who wrote Romeo and Juliet?,William Shakespeare,"Passage mentioning Romeo and Juliet.",0.90
+3,What is the chemical symbol for water?,H2O,"Contains H2O and explanation.",0.98
+4,What year did World War II end?,,"Ended with the surrender of Japan in 1945.",0.85
+5,What is the largest planet in our solar system?,Jupiter, ,0.90
+2,Who wrote Romeo and Juliet?,William Shakespeare,"Duplicate row with same id (2).",0.88
+6,What is the speed of light?,299792458,"Light speed approx 299,792,458 m/s",0.99
+7,Who discovered penicillin?,Alexander Fleming,"Discovered penicillin in 1928.",0.92
