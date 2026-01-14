@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     upload_dir: str = "./uploads"
     max_upload_size_mb: int = 50
     
+    # ===== LLM Evaluation Settings =====
+    groq_api_key: Optional[str] = None
+    groq_model: str = "openai/gpt-oss-120b"
+    
     @property
     def cors_origins_list(self) -> List[str]:
         """Parse comma-separated CORS origins into a list."""

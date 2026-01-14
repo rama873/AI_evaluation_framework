@@ -42,3 +42,15 @@ from .rag_evaluation import (
     EvaluationStartResponse,
     EvaluationResultResponse,
 )
+
+from .synthetic import (
+    SyntheticConfigResponse,
+    SyntheticPreviewRequest,
+    SyntheticPreviewRow,
+    SyntheticPreviewResponse,
+    SyntheticGenerateRequest,
+    SyntheticGenerateResponse,
+    SyntheticDatasetInfo,
+    SyntheticRowInfo,
+)
+

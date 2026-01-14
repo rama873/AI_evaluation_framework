@@ -94,6 +94,7 @@ class RAGDatasetResponse(RAGDatasetBase):
     status: str
     upload_ts: datetime
     checksum: Optional[str]
+    is_synthetic: bool = False
     
     model_config = ConfigDict(from_attributes=True)
 

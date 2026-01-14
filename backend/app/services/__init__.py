@@ -18,4 +18,9 @@ __all__ = [
     "normalize_columns",
     "parse_tags_column",
     "REQUIRED_COLUMNS",
+    "SyntheticService",
+    "synthetic_service",
 ]
+
+from app.services.synthetic_service import SyntheticService, synthetic_service
+

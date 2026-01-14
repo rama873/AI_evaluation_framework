@@ -3,6 +3,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import Sidebar from '../components/Sidebar';
 import Datasets from '../components/Datasets';
 import Evaluation from '../components/Evaluation';
+import SyntheticData from '../components/SyntheticData';
 
 // Dashboard Sub-page
 const Dashboard = () => (
@@ -114,17 +115,6 @@ const Simulation = () => (
     </div>
 );
 
-const SyntheticData = () => (
-    <div className="rag-content-card">
-        <h2>Synthetic Data Generation</h2>
-        <p>Generate synthetic test data for evaluations.</p>
-        <div className="placeholder-content">
-            <span>🧪</span>
-            <p>Synthetic data generation coming soon...</p>
-        </div>
-    </div>
-);
-
 const CompareRuns = () => (
     <div className="rag-content-card">
         <h2>Compare Runs</h2>
@@ -142,14 +132,6 @@ const RAGPage = () => {
             <Sidebar />
 
             <main className="rag-main">
-                <header className="rag-header">
-                    <nav className="page-breadcrumb">
-                        <Link to="/">Home</Link>
-                        <span>/</span>
-                        <span>RAG</span>
-                    </nav>
-                </header>
-
                 <div className="rag-content">
                     <Routes>
                         <Route index element={<Dashboard />} />

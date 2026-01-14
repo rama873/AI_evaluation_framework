@@ -23,6 +23,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+**Note:** The evaluation service uses DeepEval and LangChain. If you encounter import errors, ensure all dependencies are installed:
+```bash
+pip install -U deepeval langchain langchain-groq langchain-openai
+```
+
 ### 3. Configure Environment
 
 ```bash
@@ -35,6 +40,8 @@ cp .env.example .env
 **Required environment variables:**
 ```
 DATABASE_URL=postgresql+asyncpg://postgres.[project-ref]:[password]@aws-0-[region].pooler.supabase.com:6543/postgres
+GROQ_API_KEY=your_groq_api_key_here  # Get from https://console.groq.com/
+GROQ_MODEL=openai/gpt-oss-120b  # Default model for LLM-as-Judge evaluation
 ```
 
 ### 4. Run Development Server

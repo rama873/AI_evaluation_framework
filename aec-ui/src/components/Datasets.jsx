@@ -37,10 +37,17 @@ const DatasetCard = ({ dataset, onPreview, onDelete }) => {
     };
 
     return (
-        <div className="dataset-card">
+        <div className={`dataset-card ${dataset.is_synthetic ? 'synthetic' : ''}`}>
             <div className="dataset-card-header">
                 <h3 className="dataset-name">{dataset.name}</h3>
-                <StatusBadge status={dataset.status} />
+                <div className="dataset-badges">
+                    {dataset.is_synthetic && (
+                        <span className="synthetic-badge" title="Synthetic Dataset">
+                            🧪 Synthetic
+                        </span>
+                    )}
+                    <StatusBadge status={dataset.status} />
+                </div>
             </div>
 
             <div className="dataset-meta">

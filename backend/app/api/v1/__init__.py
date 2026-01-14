@@ -8,6 +8,7 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import datasets
 from app.api.v1.endpoints.rag_evaluation import router as rag_eval_router
+from app.api.v1.endpoints.synthetic import router as synthetic_router
 
 api_router = APIRouter()
 
@@ -24,3 +25,11 @@ api_router.include_router(
     tags=["RAG Evaluation"]
 )
 print("DEBUG: RAG Evaluation router included")
+
+api_router.include_router(
+    synthetic_router,
+    prefix="/rag/synthetic",
+    tags=["Synthetic Data Generation"]
+)
+print("DEBUG: Synthetic Data router included")
+

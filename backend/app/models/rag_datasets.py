@@ -9,12 +9,13 @@ Defines the database schema for RAG dataset management:
 
 import uuid
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 
 from sqlalchemy import (
     String, 
     Text, 
     Integer, 
+    Boolean,
     ForeignKey, 
     TIMESTAMP,
     CheckConstraint,
@@ -97,6 +98,27 @@ class RAGDataset(Base):
         Text, 
         nullable=True,
         comment="SHA256 hash of dataset file"
+    )
+    
+    # Synthetic Data Fields
+    is_synthetic: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default="false",
+        comment="Flag indicating if dataset is synthetically generated"
+    )
+    
+    source_dataset_ids: Mapped[Optional[Dict[str, Any]]] = mapped_column(
+        JSONB,
+        nullable=True,
+        comment="List of source dataset IDs used for synthetic generation"
+    )
+    
+    generation_config: Mapped[Optional[Dict[str, Any]]] = mapped_column(
+        JSONB,
+        nullable=True,
+        comment="Configuration used for synthetic data generation"
     )
     
     # Relationships
@@ -200,6 +222,31 @@ class RAGDatasetRow(Base):
         nullable=False,
         server_default=func.now(),
         comment="Row creation timestamp"
+    )
+    
+    # Synthetic Data Fields
+    source_row_id: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+        comment="Reference to original source row ID for synthetic data"
+    )
+    
+    generation_type: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+        comment="Type of synthetic generation: paraphrase, multihop, adversarial, unanswerable"
+    )
+    
+    difficulty: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+        comment="Difficulty level: easy, medium, hard"
+    )
+    
+    expected_behavior: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+        comment="Expected evaluation behavior: answerable, unanswerable, multihop"
     )
     
     # Relationships
